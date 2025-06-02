@@ -1,12 +1,10 @@
 stages:
   - test
-  - build
-  - push
+  - build_and_push
 
 variables:
   IMAGE_TAG: registry.gitlab.com/pedroalec-group/devops-u2:latest
 
-# Etapa de testes unitários
 test:
   stage: test
   image: node:20
@@ -14,29 +12,16 @@ test:
     - yarn install
     - yarn test
 
-# Etapa de build da imagem Docker
-build:
-  stage: build
+build_and_push:
+  stage: build_and_push
   image: docker:24.0.5
   services:
     - docker:24.0.5-dind
   script:
     - docker build -t $IMAGE_TAG .
-  only:
-    - main
-  dependencies:
-    - test
-
-# Etapa de push da imagem para o GitLab Container Registry
-push:
-  stage: push
-  image: docker:24.0.5
-  services:
-    - docker:24.0.5-dind
-  script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin registry.gitlab.com
     - docker push $IMAGE_TAG
   only:
     - main
   dependencies:
-    - build
+    - test
