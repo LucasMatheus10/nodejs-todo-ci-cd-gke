@@ -4,16 +4,13 @@ stages:
   - push
 
 variables:
-  # Caminho da imagem no Container Registry do GitLab
   IMAGE_TAG: registry.gitlab.com/pedroalec-group/devops-u2:latest
-  APP_DIR: app
 
 # Etapa de testes unitários
 test:
   stage: test
   image: node:20
   script:
-    - cd $APP_DIR
     - yarn install
     - yarn test
 
@@ -24,7 +21,7 @@ build:
   services:
     - docker:24.0.5-dind
   script:
-    - docker build -t $IMAGE_TAG $APP_DIR
+    - docker build -t $IMAGE_TAG .
   only:
     - main
   dependencies:
