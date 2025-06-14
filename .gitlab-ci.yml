@@ -46,6 +46,7 @@ push:
   - echo "📤 Enviando imagem $IMAGE_TAG para o container registry..."
   - docker push $IMAGE_TAG
   only:
-    - main, v.1.0.0
+    - main 
+    - tags 
   dependencies:
     - build
