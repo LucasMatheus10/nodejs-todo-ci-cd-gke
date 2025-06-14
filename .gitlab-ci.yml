@@ -38,9 +38,13 @@ push:
     DOCKER_HOST: tcp://docker:2375/
     DOCKER_TLS_CERTDIR: ""
   script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin registry.gitlab.com
-    - docker push $IMAGE_TAG
-    - docker push $IMAGE_LATEST
+  - set -e
+  - echo "🔨 Fazendo build da imagem..."
+  - docker build -t $IMAGE_TAG .
+  - echo "🔐 Logando no registry GitLab..."
+  - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin registry.gitlab.com
+  - echo "📤 Enviando imagem $IMAGE_TAG para o container registry..."
+  - docker push $IMAGE_TAG
   only:
     - main
   dependencies:
