@@ -70,7 +70,7 @@ A pipeline utiliza as seguintes variáveis:
     * `docker push $IMAGE_TAG`: Envia (faz o push) a imagem taggeada com o commit SHA para o GitLab Container Registry.
     * `docker push $IMAGE_LATEST`: Envia (faz o push) a imagem taggeada como `latest` para o GitLab Container Registry.
 * **Condições de Execução**:
-    * `only: - main`: Este job só será executado quando houver um push ou merge request para a branch **`main`**.
+    * `only: - main` e `only: - tags`: Este job só será executado quando houver um push ou merge request para a branch **`main`** ou para alguma versão em que foi utilizada uma **`tag`**.
     * `dependencies: - build`: Este job só iniciará após a conclusão bem-sucedida do job `build`.
 
 ---
