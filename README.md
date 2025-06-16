@@ -1,7 +1,6 @@
 # Projeto Devops - UND2
 
-**Alunos:** Pedro Arthur Magalhães Alecrim e Lucas Matheus Matias da Silva
-
+**Alunos:** Pedro Arthur Magalhães Alecrim e Lucas Matheus Matias da Silvagi
 ---
 
 ## Sobre o projeto
