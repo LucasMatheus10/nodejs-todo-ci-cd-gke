@@ -46,8 +46,7 @@ push:
   - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin registry.gitlab.com
   - echo "📤 Enviando imagem $IMAGE_TAG para o container registry..."
   - docker push $IMAGE_TAG
-  only:
-    - main 
+  only: 
     - tags 
   dependencies:
     - build
