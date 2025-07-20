@@ -133,7 +133,6 @@ Este arquivo é onde utilizamos o LetsEncrypt para gerar nosso certificado SSl. 
 
 * **`Cert-manager-lease-binding.yml`**
 * **`Cert-manager-lease-role.yml`**
-* **`Backend-config.yml`**
 
 
 ## Como rodar
