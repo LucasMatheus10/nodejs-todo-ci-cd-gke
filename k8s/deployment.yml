@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-api-deployment # O mesmo nome usado na variável do seu .gitlab-ci.yml
+  labels:
+    app: devops-api
+spec:
+  replicas: 2 # Executa 2 instâncias da sua aplicação para alta disponibilidade
+  selector:
+    matchLabels:
+      app: devops-api
+  template:
+    metadata:
+      labels:
+        app: devops-api
+    spec:
+      containers:
+      - name: devops-api-container
+        image: registry.gitlab.com/pedroalec-group/devops-u2:latest
+        ports:
+        - containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
