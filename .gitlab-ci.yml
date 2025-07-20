@@ -66,7 +66,7 @@ deploy-to-gke:
     - gcloud auth activate-service-account --key-file ${HOME}/gcloud-service-key.json
     - gcloud config set project $GCP_PROJECT_ID
     - gcloud config set compute/zone $GKE_ZONE
-    - gcloud container clusters get-credentials $GKE_CLUSTER_NAME --GKE_ZONE --project $GCP_PROJECT_ID
+    - gcloud container clusters get-credentials $GKE_CLUSTER_NAME --zone $GKE_ZONE --project $GCP_PROJECT_ID
   script:
     - kubectl apply -f ./k8s
     - kubectl rollout restart deployment $DEPLOYMENT_NAME
