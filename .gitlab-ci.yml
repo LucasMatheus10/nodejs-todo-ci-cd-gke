@@ -56,7 +56,7 @@ deploy-to-gke:
   image: google/cloud-sdk:latest
   stage: deploy
   needs:
-    - job: push-gcloud
+    - job: push
   variables:
     GKE_ZONE: us-central1
     GKE_CLUSTER_NAME: devops2025-cluster-1
