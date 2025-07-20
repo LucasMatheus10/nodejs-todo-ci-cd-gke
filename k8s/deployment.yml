@@ -1,11 +1,11 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: devops-api-deployment # O mesmo nome usado na variável do seu .gitlab-ci.yml
+  name: devops-api-deployment 
   labels:
     app: devops-api
 spec:
-  replicas: 2 # Executa 2 instâncias da sua aplicação para alta disponibilidade
+  replicas: 2 
   selector:
     matchLabels:
       app: devops-api
